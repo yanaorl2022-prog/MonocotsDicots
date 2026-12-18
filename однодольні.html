@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Порівняльна характеристика однодольних та дводольних рослин</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 20px;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            overflow: hidden;
+        }
+
+        header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 40px;
+            text-align: center;
+        }
+
+        h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+        }
+
+        .subtitle {
+            font-size: 1.1em;
+            opacity: 0.9;
+        }
+
+        .content {
+            padding: 40px;
+        }
+
+        .comparison-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 30px 0;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .comparison-table thead {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .comparison-table th {
+            padding: 20px;
+            text-align: center;
+            font-size: 1.2em;
+            font-weight: 600;
+        }
+
+        .comparison-table td {
+            padding: 18px;
+            border-bottom: 1px solid #e0e0e0;
+            vertical-align: top;
+        }
+
+        .comparison-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        .comparison-table tr:hover {
+            background-color: #f8f9ff;
+            transition: background-color 0.3s ease;
+        }
+
+        .feature-name {
+            font-weight: 600;
+            color: #667eea;
+            background-color: #f0f4ff;
+            width: 20%;
+        }
+
+        .monocot {
+            background-color: #fff8e1;
+            width: 40%;
+        }
+
+        .dicot {
+            background-color: #e8f5e9;
+            width: 40%;
+        }
+
+        .section-title {
+            font-size: 1.8em;
+            color: #667eea;
+            margin: 40px 0 20px 0;
+            padding-bottom: 10px;
+            border-bottom: 3px solid #667eea;
+        }
+
+        .families-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin: 30px 0;
+        }
+
+        .family-box {
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .family-box.monocots {
+            background: linear-gradient(135deg, #fff8e1 0%, #ffecb3 100%);
+            border-left: 5px solid #ffa000;
+        }
+
+        .family-box.dicots {
+            background: linear-gradient(135deg, #e8f5e9 0%, #c8e6c9 100%);
+            border-left: 5px solid #43a047;
+        }
+
+        .family-box h3 {
+            font-size: 1.5em;
+            margin-bottom: 20px;
+            color: #333;
+        }
+
+        .family-item {
+            margin-bottom: 15px;
+            padding: 12px;
+            background: rgba(255, 255, 255, 0.7);
+            border-radius: 8px;
+        }
+
+        .family-name {
+            font-weight: 600;
+            color: #667eea;
+            margin-bottom: 5px;
+        }
+
+        .family-examples {
+            color: #555;
+            font-size: 0.95em;
+            line-height: 1.6;
+        }
+
+        .exception-box {
+            background: linear-gradient(135deg, #fff3e0 0%, #ffe0b2 100%);
+            border-left: 5px solid #ff6f00;
+            padding: 25px;
+            border-radius: 10px;
+            margin: 30px 0;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .exception-box h3 {
+            color: #e65100;
+            margin-bottom: 15px;
+            font-size: 1.4em;
+        }
+
+        .exception-box p {
+            line-height: 1.8;
+            color: #333;
+        }
+
+        .highlight {
+            background-color: #fff59d;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-weight: 600;
+        }
+
+        @media (max-width: 768px) {
+            .comparison-table {
+                font-size: 0.9em;
+            }
+
+            .comparison-table th,
+            .comparison-table td {
+                padding: 12px 8px;
+            }
+
+            .families-container {
+                grid-template-columns: 1fr;
+            }
+
+            h1 {
+                font-size: 1.8em;
+            }
+
+            .content {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🌱 Порівняльна характеристика класів</h1>
+            <p class="subtitle">Однодольні (Monocotyledones) та Дводольні (Dicotyledones)</p>
+        </header>
+
+        <div class="content">
+            <table class="comparison-table">
+                <thead>
+                    <tr>
+                        <th>Ознака</th>
+                        <th>Однодольні<br>(Monocotyledones)</th>
+                        <th>Дводольні<br>(Dicotyledones)</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td class="feature-name">Кількість сім'ядоль у зародку</td>
+                        <td class="monocot">Одна сім'ядоля (часто видозмінена у щиток, як у злаків).</td>
+                        <td class="dicot">Дві сім'ядолі, у яких зазвичай накопичуються запасні речовини.</td>
+                    </tr>
+                    <tr>
+                        <td class="feature-name">Коренева система</td>
+                        <td class="monocot">Мичкувата (головний корінь рано відмирає, розвиваються додаткові та бічні корені).</td>
+                        <td class="dicot">Стрижнева (добре виражений головний корінь, від якого відходять бічні).</td>
+                    </tr>
+                    <tr>
+                        <td class="feature-name">Жилкування листків</td>
+                        <td class="monocot">Паралельне або дугове.</td>
+                        <td class="dicot">Сітчасте (пірчасте або пальчасте).</td>
+                    </tr>
+                    <tr>
+                        <td class="feature-name">Будова листка</td>
+                        <td class="monocot">Переважно прості, цілокраї, без прилистків, часто з піхвою (охоплює стебло).</td>
+                        <td class="dicot">Прості або складні, часто з прилистками та черешком.</td>
+                    </tr>
+                    <tr>
+                        <td class="feature-name">Будова стебла</td>
+                        <td class="monocot">Провідні пучки закриті (без камбію), розкидані по всій товщі стебла. Вторинне потовщення відсутнє.</td>
+                        <td class="dicot">Провідні пучки відкриті (мають камбій), розташовані кільцем. Здатні до вторинного потовщення.</td>
+                    </tr>
+                    <tr>
+                        <td class="feature-name">Життєві форми</td>
+                        <td class="monocot">Переважно трав'янисті рослини (рідше деревоподібні форми — пальми, бамбук).</td>
+                        <td class="dicot">Усі життєві форми: дерева, кущі, напівкущі, трави.</td>
+                    </tr>
+                    <tr>
+                        <td class="feature-name">Квітка</td>
+                        <td class="monocot">Тричленна (кількість частин кратна 3: 3 чашолистки, 3 пелюстки, 6 тичинок). Оцвітина часто проста.</td>
+                        <td class="dicot">П'яти- або чотиричленна (кількість частин кратна 5 або 4). Оцвітина зазвичай подвійна.</td>
+                    </tr>
+                    <tr>
+                        <td class="feature-name">Пилок</td>
+                        <td class="monocot">Одноборозенчастий (з однією порою/борозною).</td>
+                        <td class="dicot">Триборозенчастий (із трьома порами/борознами).</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h2 class="section-title">Основні родини та представники</h2>
+
+            <div class="families-container">
+                <div class="family-box monocots">
+                    <h3>🌾 Клас Однодольні (~25% усіх покритонасінних)</h3>
+                    
+                    <div class="family-item">
+                        <div class="family-name">Злакові (Тонконогові)</div>
+                        <div class="family-examples">пшениця, жито, кукурудза, рис, овес, бамбук, пирій</div>
+                    </div>
+
+                    <div class="family-item">
+                        <div class="family-name">Лілійні</div>
+                        <div class="family-examples">лілія, тюльпан, гусяча цибуля</div>
+                    </div>
+
+                    <div class="family-item">
+                        <div class="family-name">Цибулеві (Амарилісові)</div>
+                        <div class="family-examples">цибуля городня, часник, підсніжник, нарцис</div>
+                    </div>
+
+                    <div class="family-item">
+                        <div class="family-name">Орхідні (Зозулинцеві)</div>
+                        <div class="family-examples">зозулині черевички, ваніль, фаленопсис</div>
+                    </div>
+
+                    <div class="family-item">
+                        <div class="family-name">Осокові</div>
+                        <div class="family-examples">осока, папірус</div>
+                    </div>
+                </div>
+
+                <div class="family-box dicots">
+                    <h3>🌳 Клас Дводольні (~75% усіх покритонасінних)</h3>
+                    
+                    <div class="family-item">
+                        <div class="family-name">Хрестоцвіті (Капустяні)</div>
+                        <div class="family-examples">капуста, редька, ріпак, грицики, гірчиця</div>
+                    </div>
+
+                    <div class="family-item">
+                        <div class="family-name">Розові</div>
+                        <div class="family-examples">яблуня, вишня, шипшина, суниця, троянда, малина</div>
+                    </div>
+
+                    <div class="family-item">
+                        <div class="family-name">Бобові (Метеликові)</div>
+                        <div class="family-examples">горох, квасоля, соя, конюшина, акація, люцерна</div>
+                    </div>
+
+                    <div class="family-item">
+                        <div class="family-name">Пасльонові</div>
+                        <div class="family-examples">картопля, томат, перець, баклажан, петунія, блекота</div>
+                    </div>
+
+                    <div class="family-item">
+                        <div class="family-name">Айстрові (Складноцвіті)</div>
+                        <div class="family-examples">соняшник, кульбаба, ромашка, волошка, полин</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="exception-box">
+                <h3>⚠️ Важливий виняток для тестів та олімпіад</h3>
+                <p>
+                    Визначати клас рослини потрібно <span class="highlight">за сукупністю ознак</span>, оскільки трапляються винятки. Наприклад:
+                </p>
+                <p style="margin-top: 15px;">
+                    • У <span class="highlight">воронячого ока</span> (Однодольні) — сітчасте жилкування та чотиричленна квітка<br>
+                    • У <span class="highlight">подорожника</span> (Дводольні) — дугове жилкування та мичкувата коренева система
+                </p>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
